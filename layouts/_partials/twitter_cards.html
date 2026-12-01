@@ -1,9 +1,8 @@
-{{- $image := partialCached "social_image.html" . .Permalink }}
-{{- with $image }}
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="{{ .Permalink }}">
-{{- else }}
+{{- if and .IsPage (eq .Section "blog") }}
   <meta name="twitter:card" content="summary">
+{{- else }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ "images/og.png" | absURL }}">
 {{- end }}
 
 {{- with or .Params.social_title .Title site.Title site.Params.title | plainify }}
