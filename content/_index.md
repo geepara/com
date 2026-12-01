@@ -1,5 +1,7 @@
 +++
 title = "home"
+social_title = "hey I'm gee"
+description = "Stop and read. I am here."
 menu = "main"
 weight = 1
 +++

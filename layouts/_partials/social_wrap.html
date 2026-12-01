@@ -1,0 +1,34 @@
+{{- $text := .text | strings.TrimSpace -}}
+{{- $size := .size -}}
+{{- $max := float .width -}}
+{{- $lines := slice -}}
+{{- $spaceW := 0.0 -}}
+{{- if $text -}}
+{{- $spaceW = partial "social_text_width.html" (dict "text" " " "size" $size) -}}
+{{- $line := "" -}}
+{{- $lineW := 0.0 -}}
+{{- range split $text " " -}}
+  {{- $word := . -}}
+  {{- if ne $word "" -}}
+    {{- $wordW := partial "social_text_width.html" (dict "text" $word "size" $size) -}}
+    {{- if eq $line "" -}}
+      {{- $line = $word -}}
+      {{- $lineW = $wordW -}}
+    {{- else -}}
+      {{- $nextW := add $lineW $spaceW $wordW -}}
+      {{- if ge $nextW $max -}}
+        {{- $lines = $lines | append $line -}}
+        {{- $line = $word -}}
+        {{- $lineW = $wordW -}}
+      {{- else -}}
+        {{- $line = printf "%s %s" $line $word -}}
+        {{- $lineW = $nextW -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if ne $line "" -}}
+  {{- $lines = $lines | append $line -}}
+{{- end -}}
+{{- end -}}
+{{- return $lines -}}

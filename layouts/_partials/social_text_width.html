@@ -1,0 +1,35 @@
+{{- $size := float .size -}}
+{{- $width28 := 0.0 -}}
+{{- range findRE "." .text -}}
+  {{- $ch := . -}}
+  {{- $cw := 22.0 -}}
+  {{- if strings.Contains `ijl|'’‘` $ch -}}
+    {{- $cw = 10.0 -}}
+  {{- else if or (strings.Contains `IJ.,` $ch) (eq $ch " ") -}}
+    {{- $cw = 11.0 -}}
+  {{- else if strings.Contains `;:ft-` $ch -}}
+    {{- $cw = 12.0 -}}
+  {{- else if strings.Contains `r!` $ch -}}
+    {{- $cw = 13.0 -}}
+  {{- else if or (strings.Contains `csz?L“”` $ch) (eq $ch "\"") -}}
+    {{- $cw = 16.0 -}}
+  {{- else if strings.Contains `FkvxyP` $ch -}}
+    {{- $cw = 18.0 -}}
+  {{- else if strings.Contains `TYaeo` $ch -}}
+    {{- $cw = 19.0 -}}
+  {{- else if strings.Contains `bdghnpquESK0123456789` $ch -}}
+    {{- $cw = 20.0 -}}
+  {{- else if strings.Contains `ABCRVXZ` $ch -}}
+    {{- $cw = 21.0 -}}
+  {{- else if strings.Contains `UHw` $ch -}}
+    {{- $cw = 23.0 -}}
+  {{- else if strings.Contains `DGOQ` $ch -}}
+    {{- $cw = 24.0 -}}
+  {{- else if eq $ch "M" -}}
+    {{- $cw = 26.0 -}}
+  {{- else if strings.Contains `mW—…` $ch -}}
+    {{- $cw = 30.0 -}}
+  {{- end -}}
+  {{- $width28 = add $width28 $cw -}}
+{{- end -}}
+{{- return div (mul $width28 $size) 28.0 -}}

@@ -1,0 +1,32 @@
+{{- $image := partialCached "social_image.html" . .Permalink }}
+{{- with $image }}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ .Permalink }}">
+{{- else }}
+  <meta name="twitter:card" content="summary">
+{{- end }}
+
+{{- with or .Params.social_title .Title site.Title site.Params.title | plainify }}
+  {{- $t := replace . "&" "&amp;" }}
+  {{- $t = replace $t "<" "&lt;" }}
+  {{- $t = replace $t ">" "&gt;" }}
+  {{- $t = replace $t "\"" "&#34;" }}
+  {{- printf "\n  <meta name=\"twitter:title\" content=\"%s\">" $t | safeHTML }}
+{{- end }}
+
+{{- with or .Description .Summary site.Params.description | plainify | htmlUnescape }}
+  <meta name="twitter:description" content="{{ trim . "\n\r\t " }}">
+{{- end }}
+
+{{- $twitterSite := "" }}
+{{- with site.Params.social }}
+  {{- if reflect.IsMap . }}
+    {{- with .twitter }}
+      {{- $content := . }}
+      {{- if not (strings.HasPrefix . "@") }}
+        {{- $content = printf "@%v" . }}
+      {{- end }}
+      <meta name="twitter:site" content="{{ $content }}">
+    {{- end }}
+  {{- end }}
+{{- end }}
